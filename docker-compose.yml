@@ -1,0 +1,28 @@
+services:
+  servicio1_mysql:
+    container_name: servicio1_mysql
+    image: mysql:latest
+    environment:
+      MYSQL_ROOT_PASSWORD: root1
+    ports:
+      - "3333:3306"
+    volumes:
+      - ./mysql_data_servicio1:/var/lib/mysql
+  
+  servicio2_phpmyadmin:
+    container_name: servicio2_phpmyadmin
+    image: phpmyadmin
+    environment:
+      PMA_HOST: servicio1_mysql
+      PMA_PORT: 3306
+      MYSQL_ROOT_PASSWORD: root1
+    ports:
+      - "7777:80"
+    depends_on:
+      - servicio1_mysql
+
+volumes:
+  mysql_data_servicio1:
+
+# docker run -e MYSQL_ROOT_PASSWORD=root1 --name=bd_mysql_test2 -d mysql:8.0
+# docker run --name phpmyadmin -d --link mysql_db_server:db -p 8080:80 phpmyadmin
